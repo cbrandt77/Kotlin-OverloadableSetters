@@ -20,7 +20,7 @@ FILE: MyClass.kt
             public set(value: R|kotlin/String|): R|kotlin/Unit|
 
         public final fun set-someProperty(value: R|kotlin/String|): R|kotlin/Unit| {
-            this@R|foo/MyClass|.<Ambiguity: set-someProperty, [foo/MyClass.set-someProperty, foo/MyClass.set-someProperty]>#(R|<local>/value|.R|kotlin/String.toString|())
+            this@R|foo/MyClass|.<Ambiguity: set-someProperty, [foo/MyClass.set-someProperty, foo/MyClass.set-someProperty]>#(R|<local>/value|)
         }
 
         @R|annotations/HasCustomSetters|() public final var someOtherProperty: R|kotlin/Int| = Int(0)

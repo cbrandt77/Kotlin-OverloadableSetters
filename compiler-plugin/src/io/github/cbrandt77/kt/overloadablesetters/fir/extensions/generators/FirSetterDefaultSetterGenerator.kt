@@ -29,15 +29,14 @@ import org.jetbrains.kotlin.descriptors.Modality
 import org.jetbrains.kotlin.descriptors.Visibilities
 import org.jetbrains.kotlin.fir.FirSession
 import org.jetbrains.kotlin.fir.declarations.FirResolvePhase
-import org.jetbrains.kotlin.fir.declarations.FirSimpleFunction
-import org.jetbrains.kotlin.fir.declarations.builder.buildSimpleFunction
+import org.jetbrains.kotlin.fir.declarations.FirNamedFunction
+import org.jetbrains.kotlin.fir.declarations.builder.buildNamedFunction
 import org.jetbrains.kotlin.fir.declarations.builder.buildValueParameter
 import org.jetbrains.kotlin.fir.declarations.impl.FirResolvedDeclarationStatusImpl
 import org.jetbrains.kotlin.fir.declarations.origin
 import org.jetbrains.kotlin.fir.declarations.utils.canNarrowDownGetterType
 import org.jetbrains.kotlin.fir.expressions.builder.buildAnnotation
 import org.jetbrains.kotlin.fir.expressions.builder.buildAnnotationArgumentMapping
-import org.jetbrains.kotlin.fir.expressions.builder.buildEnumEntryDeserializedAccessExpression
 import org.jetbrains.kotlin.fir.expressions.builder.buildLiteralExpression
 import org.jetbrains.kotlin.fir.expressions.builder.buildPropertyAccessExpression
 import org.jetbrains.kotlin.fir.expressions.builder.buildThisReceiverExpression
@@ -60,9 +59,7 @@ import org.jetbrains.kotlin.fir.types.constructClassLikeType
 import org.jetbrains.kotlin.name.CallableId
 import org.jetbrains.kotlin.name.ClassId
 import org.jetbrains.kotlin.name.Name
-import org.jetbrains.kotlin.name.SpecialNames
 import org.jetbrains.kotlin.name.StandardClassIds
-import org.jetbrains.kotlin.resolve.deprecation.DeprecationLevelValue
 import org.jetbrains.kotlin.types.ConstantValueKind
 import org.jetbrains.kotlin.utils.addToStdlib.runIf
 
@@ -100,9 +97,9 @@ class FirSetterDefaultSetterGenerator(session: FirSession) : FirDeclarationGener
 	/**
 	 * Given `bar: String`, make a `setBar(String)` function with JvmName "$$OverloadableSetters$setBar" to not conflict with the actual property setter
 	 */
-	private fun makeDefaultSetterStub(owningClass: FirClassLikeSymbol<*>, prop: FirPropertySymbol, callableId: CallableId): FirSimpleFunction {
+	private fun makeDefaultSetterStub(owningClass: FirClassLikeSymbol<*>, prop: FirPropertySymbol, callableId: CallableId): FirNamedFunction {
 		val ourSource = prop.source?.fakeElement(KtFakeSourceElementKind.PluginGenerated)
-		return buildSimpleFunction {
+		return buildNamedFunction {
 			resolvePhase = FirResolvePhase.BODY_RESOLVE
 			moduleData = session.moduleData
 			origin = OverloadableSettersDeclarationKey.origin
@@ -138,7 +135,7 @@ class FirSetterDefaultSetterGenerator(session: FirSession) : FirDeclarationGener
 			
 			val parameter = buildValueParameter {
 				source = ourSource
-				containingDeclarationSymbol = this@buildSimpleFunction.symbol
+				containingDeclarationSymbol = this@buildNamedFunction.symbol
 				moduleData = session.moduleData
 				origin = OverloadableSettersDeclarationKey.origin
 				returnTypeRef = prop.resolvedReturnTypeRef

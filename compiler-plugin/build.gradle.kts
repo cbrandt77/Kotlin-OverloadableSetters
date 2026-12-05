@@ -6,9 +6,6 @@ plugins {
 kotlin.sourceSets {
     commonMain {
         kotlin.setSrcDirs(listOf("src"))
-        dependencies {
-            implementation(project(":compiler-compat"))
-        }
     }
 
     commonTestFixtures {
@@ -26,11 +23,24 @@ kotlin.sourceSets {
 }
 
 pluginDevKit {
+    versionHierarchy {
+        split("2.2.20-dev-7629", "FirValueParameterSymbol")
+    }
+
     componentRegistrar = "io.github.cbrandt77.kt.overloadablesetters.CompilerPluginRegistrar_OverloadableSetters"
     commandLineProcessor = "io.github.cbrandt77.kt.overloadablesetters.SimpleCommandLineProcessor"
 
     generateTestsClass = "org.jetbrains.kotlin.compiler.plugin.template.GenerateTestsKt"
     testDataLibraries { common(project(":plugin-annotations")) }
+}
+
+kotlin.sourceSets {
+    named("preFirValueParameterSymbolMain") {
+        kotlin.setSrcDirs(listOf("preFirValueParameterSymbolMain"))
+    }
+    named("postFirValueParameterSymbolMain") {
+        kotlin.setSrcDirs(listOf("postFirValueParameterSymbolMain"))
+    }
 }
 
 buildConfig {

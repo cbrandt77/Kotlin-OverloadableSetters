@@ -20,11 +20,10 @@
 package io.github.cbrandt77.kt.overloadablesetters.fir.extensions.generators
 
 import io.github.cbrandt77.kt.overloadablesetters.fir.setterOverloadFinderService
-import dev.zacsweers.metro.compiler.compat.CompatContext
-import dev.zacsweers.metro.compiler.compat.CompatContext.Companion.fakeElement
+import io.github.cbrandt77.kt.overloadablesetters.util.firValueParameterSymbol
 import org.jetbrains.kotlin.GeneratedDeclarationKey
-import org.jetbrains.kotlin.KtFakeSourceElementKind
 import org.jetbrains.kotlin.builtins.StandardNames
+import org.jetbrains.kotlin.compiler.plugin.devkit.pluginGenerated
 import org.jetbrains.kotlin.descriptors.Modality
 import org.jetbrains.kotlin.descriptors.Visibilities
 import org.jetbrains.kotlin.fir.FirSession
@@ -98,7 +97,7 @@ class FirSetterDefaultSetterGenerator(session: FirSession) : FirDeclarationGener
 	 * Given `bar: String`, make a `setBar(String)` function with JvmName "$$OverloadableSetters$setBar" to not conflict with the actual property setter
 	 */
 	private fun makeDefaultSetterStub(owningClass: FirClassLikeSymbol<*>, prop: FirPropertySymbol, callableId: CallableId): FirNamedFunction {
-		val ourSource = prop.source?.fakeElement(KtFakeSourceElementKind.PluginGenerated)
+		val ourSource = prop.source?.pluginGenerated()
 		return buildNamedFunction {
 			resolvePhase = FirResolvePhase.BODY_RESOLVE
 			moduleData = session.moduleData
@@ -140,7 +139,7 @@ class FirSetterDefaultSetterGenerator(session: FirSession) : FirDeclarationGener
 				origin = OverloadableSettersDeclarationKey.origin
 				returnTypeRef = prop.resolvedReturnTypeRef
 				name = paramName
-				symbol = CompatContext.newFirValueParameterSymbol(paramName)
+				symbol = firValueParameterSymbol(paramName)
 				
 				isCrossinline = false
 				isNoinline = false

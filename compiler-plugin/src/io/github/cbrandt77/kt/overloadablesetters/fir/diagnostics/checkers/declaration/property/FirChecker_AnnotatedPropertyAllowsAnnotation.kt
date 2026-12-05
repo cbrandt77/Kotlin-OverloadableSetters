@@ -21,7 +21,6 @@ package io.github.cbrandt77.kt.overloadablesetters.fir.diagnostics.checkers.decl
 
 import io.github.cbrandt77.kt.overloadablesetters.fir.declarationSupportsOverloads
 import io.github.cbrandt77.kt.overloadablesetters.fir.diagnostics.FirOverloadableSetters_ErrorTypes
-import dev.zacsweers.metro.compiler.compat.ext.isLocal
 import org.jetbrains.kotlin.diagnostics.DiagnosticReporter
 import org.jetbrains.kotlin.diagnostics.reportOn
 import org.jetbrains.kotlin.fir.analysis.checkers.MppCheckerKind
@@ -41,7 +40,7 @@ object FirChecker_AnnotatedPropertyAllowsAnnotation : FirPropertyChecker(MppChec
 		
 		if (!declaration.isVar)
 			reporter.reportOn(declaration.source, FirOverloadableSetters_ErrorTypes.SETTER_ANNOTATED_PROP_NOT_MUTABLE)
-		if (declaration.isLocal)
+		if (declaration.symbol.isLocal)
 			reporter.reportOn(declaration.source, FirOverloadableSetters_ErrorTypes.SETTER_ANNOTATED_PROP_INVALID, "local property")
 	}
 }

@@ -24,5 +24,4 @@ rootProject.name = "OverloadableSetters"
 include("compiler-plugin")
 include("gradle-plugin")
 include("plugin-annotations")
-include("compiler-compat")
 includeBuild("test-project")

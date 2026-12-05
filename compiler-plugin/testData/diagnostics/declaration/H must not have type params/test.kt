@@ -1,4 +1,5 @@
 // RUN_PIPELINE_TILL: FRONTEND
+// TARGET_BACKEND: JVM
 
 // MODULE: main
 // FILE: HasCustomSetters.kt

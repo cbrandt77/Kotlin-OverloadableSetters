@@ -12,6 +12,10 @@ kotlin.sourceSets {
         kotlin.setSrcDirs(listOf("test-fixtures"))
     }
 
+    jsTestFixtures {
+        kotlin.setSrcDirs(listOf("js-test-fixtures"))
+    }
+
     commonTest {
         kotlin.setSrcDirs(listOf("test"))
         resources.setSrcDirs(listOf("testData"))
@@ -20,9 +24,23 @@ kotlin.sourceSets {
     generateTests {
         kotlin.setSrcDirs(listOf("generateTests"))
     }
+
+    k230GenerateTests {
+        kotlin.setSrcDirs(listOf("generateTestsJs"))
+    }
+
+    k2220GenerateTests {
+        kotlin.setSrcDirs(listOf("generateTestsCliNonJs"))
+    }
+
+    k2220_dev_5812GenerateTests {
+        kotlin.setSrcDirs(listOf("generateTestsIde"))
+    }
 }
 
 pluginDevKit {
+    // JS box tests hardcode this path before 2.3.20
+    createJsRepl { outputFile = rootDir.resolve("js/js.tests/testFixtures/org/jetbrains/kotlin/js/engine/repl.js") }
     versionHierarchy {
         split("2.2.20-dev-7629", "FirValueParameterSymbol")
     }

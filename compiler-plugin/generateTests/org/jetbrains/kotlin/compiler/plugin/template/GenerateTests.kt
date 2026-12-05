@@ -1,5 +1,6 @@
 package org.jetbrains.kotlin.compiler.plugin.template
 
+import org.jetbrains.kotlin.compiler.plugin.devkit.DevKitTestGroup
 import org.jetbrains.kotlin.compiler.plugin.devkit.generateDevKitTestsWithJUnit5
 import org.jetbrains.kotlin.compiler.plugin.template.runners.AbstractJvmBoxTest
 import org.jetbrains.kotlin.compiler.plugin.template.runners.AbstractJvmDiagnosticTest
@@ -13,4 +14,8 @@ fun main() = generateDevKitTestsWithJUnit5 {
     testClass<AbstractJvmBoxTest> {
         model("box", excludedPattern = TestGeneratorUtil.KT_OR_KTS_WITH_FIR_PREFIX)
     }
+
+    generateExtraTests()
 }
+
+expect fun DevKitTestGroup.generateExtraTests()

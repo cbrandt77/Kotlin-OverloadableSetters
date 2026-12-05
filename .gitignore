@@ -6,3 +6,5 @@
 build/
 out/
 compiler-plugin/test-gen/
+# hardcoded path for JS box tests before 2.3.20
+/js/js.tests/testFixtures/org/jetbrains/kotlin/js/engine/repl.js

@@ -46,7 +46,7 @@ gradlePlugin {
     
     plugins {
         create("OverloadableSettersPlugin") {
-            id = MyPublishingInfo.plugin_id
+            id = "io.github.cbrandt77.kt.overloadablesetters"
             displayName = "OverloadableSettersPlugin"
             description = "Add custom setters for your Kotlin properties with different types, like setting a String field with an Int or a Char."
             implementationClass = "io.github.cbrandt77.kt.overloadablesetters.gradle.OverloadableSettersGradlePlugin"

@@ -8,8 +8,8 @@ plugins {
 }
 
 allprojects {
-    group = PROJ_GROUP
-    version = PROJ_VERSION
+    group = "io.github.cbrandt77.kt.overloadablesetters"
+    version = "1.0.0"
 }
 
 tasks.named("publishToMavenLocal") {

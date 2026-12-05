@@ -1,6 +1,6 @@
 [versions]
     kotlin = "2.2.20"
-    build-config = "5.6.5"
+    build-config = "6.0.10"
     bcv = "0.16.3"
     devkit = "0.2.0"
     junit = "4.13.2"
@@ -30,16 +30,16 @@
     test-hamcrest = { module = "org.hamcrest:hamcrest", version = "3.0" }
 
 [plugins]
-    kotlin-jvm = { id = "org.jetbrains.kotlin.jvm" }
-    kotlin-multiplatform = { id = "org.jetbrains.kotlin.multiplatform" }
+    kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
+    kotlin-multiplatform = { id = "org.jetbrains.kotlin.multiplatform", version.ref = "kotlin" }
 
-    build-config = { id = "com.github.gmazzo.buildconfig" }
+    build-config = { id = "com.github.gmazzo.buildconfig", version.ref = "build-config" }
     binary-compatibility-validator = { id = "org.jetbrains.kotlinx.binary-compatibility-validator", version.ref = "bcv" }
     devkit-settings = { id = "org.jetbrains.kotlin.compiler.plugin.devkit" }
     devkit-compiler-library = { id = "org.jetbrains.kotlin.compiler.plugin.devkit.compiler-library" }
     devkit-compiler-plugin = { id = "org.jetbrains.kotlin.compiler.plugin.devkit.compiler-plugin" }
     devkit-gradle-plugin = { id = "org.jetbrains.kotlin.compiler.plugin.devkit.compiler-library" }
     gradle-plugin-publish = { id = "com.gradle.plugin-publish", version.ref = "gradle-plugin-publish" }
-    mavenPublish-vanniktech = { id = "com.vanniktech.maven.publish" }
+    mavenPublish-vanniktech = { id = "com.vanniktech.maven.publish", version.ref = "mavenPublish-vanniktech" }
 
     shadow = { id = "com.gradleup.shadow", version = "9.2.2" }

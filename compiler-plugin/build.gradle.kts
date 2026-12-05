@@ -1,11 +1,15 @@
+import org.jetbrains.kotlin.tooling.core.KotlinToolingVersion
+
 plugins {
     id("devkit.compiler.plugin")
     id("module.publication")
 }
 
+val commonMainDir = file("src")
+
 kotlin.sourceSets {
     commonMain {
-        kotlin.setSrcDirs(listOf("src"))
+        kotlin.setSrcDirs(listOf(commonMainDir))
     }
 
     commonTestFixtures {
@@ -21,11 +25,7 @@ kotlin.sourceSets {
         resources.setSrcDirs(listOf("testData"))
     }
 
-    generateTests {
-        kotlin.setSrcDirs(listOf("generateTests"))
-    }
-
-    k230GenerateTests {
+    k2421GenerateTests {
         kotlin.setSrcDirs(listOf("generateTestsJs"))
     }
 
@@ -42,7 +42,11 @@ pluginDevKit {
     // JS box tests hardcode this path before 2.3.20
     createJsRepl { outputFile = rootDir.resolve("js/js.tests/testFixtures/org/jetbrains/kotlin/js/engine/repl.js") }
     versionHierarchy {
+        split("2.3.20-dev-2702", "IsLocal")
         split("2.2.20-dev-7629", "FirValueParameterSymbol")
+        val assignmentMismatchOnEquals = KotlinToolingVersion("2.3.20-dev-231")
+        post(assignmentMismatchOnEquals, "assignmentMismatchOnEquals")
+        pre(assignmentMismatchOnEquals, "assignmentMismatchOnRhs")
     }
 
     componentRegistrar = "io.github.cbrandt77.kt.overloadablesetters.CompilerPluginRegistrar_OverloadableSetters"
@@ -52,12 +56,13 @@ pluginDevKit {
     testDataLibraries { common("$group:plugin-annotations:$version") }
 }
 
+// Will be unnecessary once https://github.com/Kotlin/compiler-plugin-dev-kit/issues/50 is implemented
 kotlin.sourceSets {
-    named("preFirValueParameterSymbolMain") {
-        kotlin.setSrcDirs(listOf("preFirValueParameterSymbolMain"))
-    }
-    named("postFirValueParameterSymbolMain") {
-        kotlin.setSrcDirs(listOf("postFirValueParameterSymbolMain"))
+    configureEach {
+        if (this == commonMain.get()) return@configureEach
+        if (this == commonTest.get()) return@configureEach
+        if (kotlin.srcDirs.any { it.startsWith(commonMainDir) }) kotlin.setSrcDirs(listOf(name))
+        if (name.endsWith("Test")) resources.setSrcDirs(listOf("${name}Data"))
     }
 }
 
@@ -69,13 +74,6 @@ buildConfig {
 
 java {
     toolchain.languageVersion = JavaLanguageVersion.of(21)
-}
-
-kotlin {
-    compilerOptions {
-        freeCompilerArgs.addAll("-Xcontext-parameters")
-        freeCompilerArgs.add("-Xskip-metadata-version-check") // TODO remove after updating Kotlin version
-    }
 }
 
 buildConfig {

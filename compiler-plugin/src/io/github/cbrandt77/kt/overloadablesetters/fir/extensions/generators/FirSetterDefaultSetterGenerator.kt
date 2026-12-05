@@ -20,7 +20,9 @@
 package io.github.cbrandt77.kt.overloadablesetters.fir.extensions.generators
 
 import io.github.cbrandt77.kt.overloadablesetters.fir.setterOverloadFinderService
+import io.github.cbrandt77.kt.overloadablesetters.util.canNarrowDownGetterType
 import io.github.cbrandt77.kt.overloadablesetters.util.firValueParameterSymbol
+import io.github.cbrandt77.kt.overloadablesetters.util.isLocalCompat
 import org.jetbrains.kotlin.GeneratedDeclarationKey
 import org.jetbrains.kotlin.builtins.StandardNames
 import org.jetbrains.kotlin.compiler.plugin.devkit.pluginGenerated
@@ -33,7 +35,6 @@ import org.jetbrains.kotlin.fir.declarations.builder.buildNamedFunction
 import org.jetbrains.kotlin.fir.declarations.builder.buildValueParameter
 import org.jetbrains.kotlin.fir.declarations.impl.FirResolvedDeclarationStatusImpl
 import org.jetbrains.kotlin.fir.declarations.origin
-import org.jetbrains.kotlin.fir.declarations.utils.canNarrowDownGetterType
 import org.jetbrains.kotlin.fir.expressions.builder.buildAnnotation
 import org.jetbrains.kotlin.fir.expressions.builder.buildAnnotationArgumentMapping
 import org.jetbrains.kotlin.fir.expressions.builder.buildLiteralExpression
@@ -104,6 +105,7 @@ class FirSetterDefaultSetterGenerator(session: FirSession) : FirDeclarationGener
 			origin = OverloadableSettersDeclarationKey.origin
 			
 			source = ourSource
+			isLocalCompat = false
 			
 			symbol = FirNamedFunctionSymbol(callableId)
 			name = callableId.callableName
@@ -150,6 +152,7 @@ class FirSetterDefaultSetterGenerator(session: FirSession) : FirDeclarationGener
 			
 			body = FirSingleExpressionBlock(
 				buildVariableAssignment {
+					source = ourSource
 					lValue = buildPropertyAccessExpression {
 						source = ourSource
 						calleeReference = buildResolvedNamedReference {
@@ -158,6 +161,7 @@ class FirSetterDefaultSetterGenerator(session: FirSession) : FirDeclarationGener
 							resolvedSymbol = prop
 						}
 						dispatchReceiver = buildThisReceiverExpression {
+							source = ourSource
 							calleeReference = buildImplicitThisReference {
 								boundSymbol = owningClass
 							}

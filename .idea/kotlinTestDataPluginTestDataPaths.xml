@@ -4,6 +4,8 @@
         <option name="testDataFiles">
             <array>
                 <option value="$PROJECT_DIR$/compiler-plugin/testData"/>
+                <option value="$PROJECT_DIR$/compiler-plugin/assignmentMismatchOnEqualsTestData"/>
+                <option value="$PROJECT_DIR$/compiler-plugin/assignmentMismatchOnRhsTestData"/>
             </array>
         </option>
     </component>

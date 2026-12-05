@@ -1,4 +1,5 @@
 // RUN_PIPELINE_TILL: FRONTEND
+// LANGUAGE: +ContextParameters
 
 // MODULE: main
 // FILE: HasCustomSetters.kt
@@ -15,7 +16,7 @@ class MyClass {
 	@HasCustomSetters
 	var someProperty: String = ""
 	
-	<!SETTER_DECL_MUST_NOT_HAVE_CONTEXT_PARAMS!><!UNSUPPORTED_FEATURE!>context(someContext: Any)<!>
+	<!SETTER_DECL_MUST_NOT_HAVE_CONTEXT_PARAMS!>context(someContext: Any)
 	fun `set-someProperty`(value: Int)<!> {
 		someProperty = value.toString()
 	}
@@ -24,7 +25,7 @@ class MyClass {
 	var someOtherProperty: Char = 'c'
 }
 
-<!SETTER_DECL_MUST_NOT_HAVE_CONTEXT_PARAMS!><!UNSUPPORTED_FEATURE!>context(someContext: Any)<!>
+<!SETTER_DECL_MUST_NOT_HAVE_CONTEXT_PARAMS!>context(someContext: Any)
 fun MyClass.`set-someOtherProperty`(value: Int)<!> {
 	someOtherProperty = value.toChar()
 }

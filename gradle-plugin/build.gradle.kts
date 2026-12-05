@@ -14,12 +14,6 @@ sourceSets {
     }
 }
 
-kotlin {
-    compilerOptions {
-        freeCompilerArgs.add("-Xskip-metadata-version-check") // TODO remove after updating Kotlin version
-    }
-}
-
 dependencies {
     implementation(kotlin("gradle-plugin-api"))
     

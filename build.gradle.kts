@@ -12,7 +12,7 @@ allprojects {
     version = PROJ_VERSION
 }
 
-tasks.register("publishToMavenLocal") {
+tasks.named("publishToMavenLocal") {
     arrayOf(project(":compiler-plugin"), project(":gradle-plugin"), project(":plugin-annotations")).forEach {
         dependsOn(it.tasks["publishToMavenLocal"])
     }

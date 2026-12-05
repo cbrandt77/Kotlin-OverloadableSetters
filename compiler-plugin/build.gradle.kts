@@ -193,6 +193,20 @@ plugins.withId("org.gradle.java-test-fixtures") {
     }
 }
 
+/*
+    commonMain {
+        kotlin.setSrcDirs(listOf("src"))
+    }
+
+    named("commonTestFixtures") {
+        kotlin.setSrcDirs(listOf("test-fixtures"))
+    }
+
+    commonTest {
+        kotlin.setSrcDirs(listOf("test"))
+        resources.setSrcDirs(listOf("testData"))
+    }
+ */
 
 //publishing {
 //    publications {

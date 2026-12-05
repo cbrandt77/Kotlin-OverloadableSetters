@@ -31,7 +31,7 @@ pluginDevKit {
     commandLineProcessor = "io.github.cbrandt77.kt.overloadablesetters.SimpleCommandLineProcessor"
 
     generateTestsClass = "org.jetbrains.kotlin.compiler.plugin.template.GenerateTestsKt"
-    testDataLibraries { common(project(":plugin-annotations")) }
+    testDataLibraries { common("$group:plugin-annotations:$version") }
 }
 
 kotlin.sourceSets {

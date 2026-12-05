@@ -13,19 +13,21 @@ allprojects {
 }
 
 tasks.named("publishToMavenLocal") {
-    arrayOf(project(":compiler-plugin"), project(":gradle-plugin"), project(":plugin-annotations")).forEach {
+    arrayOf(project(":compiler-plugin"), project(":gradle-plugin")).forEach {
         dependsOn(it.tasks["publishToMavenLocal"])
     }
+    dependsOn(gradle.includedBuild("plugin-annotations").task(":publishToMavenLocal"))
     group = "custom"
-    
+
 }
 
 
 tasks.register("publishForRelease") {
     group = "custom"
     dependsOn(project(":gradle-plugin").tasks["publishPlugins"])
-    arrayOf(project(":compiler-plugin"), project(":plugin-annotations")).forEach {
+    arrayOf(project(":compiler-plugin")).forEach {
         dependsOn(it.tasks["publishAndReleaseToMavenCentral"])
     }
-    
+    dependsOn(gradle.includedBuild("plugin-annotations").task(":publishAndReleaseToMavenCentral"))
+
 }

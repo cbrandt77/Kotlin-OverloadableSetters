@@ -37,7 +37,7 @@ buildConfig {
 
 pluginDevKit {
     compilerPlugin(project(":compiler-plugin"))
-    companionLibrary(project(":plugin-annotations"))
+    companionLibrary("plugin-annotations")
 }
 
 gradlePlugin {

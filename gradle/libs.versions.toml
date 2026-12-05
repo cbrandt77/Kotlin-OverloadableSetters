@@ -1,5 +1,6 @@
 [versions]
     kotlin = "2.2.20"
+    kotlinMin = "2.2.20"
     build-config = "6.0.10"
     bcv = "0.16.3"
     devkit = "0.2.0"
@@ -32,6 +33,7 @@
 [plugins]
     kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
     kotlin-multiplatform = { id = "org.jetbrains.kotlin.multiplatform", version.ref = "kotlin" }
+    kotlin-multiplatformMin = { id = "org.jetbrains.kotlin.multiplatform", version.ref = "kotlinMin" }
 
     build-config = { id = "com.github.gmazzo.buildconfig", version.ref = "build-config" }
     binary-compatibility-validator = { id = "org.jetbrains.kotlinx.binary-compatibility-validator", version.ref = "bcv" }

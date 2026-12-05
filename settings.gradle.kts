@@ -1,4 +1,6 @@
 pluginManagement {
+    includeBuild("build-logic")
+    includeBuild("publication-logic")
     repositories {
         mavenCentral()
         gradlePluginPortal()
@@ -13,8 +15,6 @@ dependencyResolutionManagement {
         google()
     }
 }
-
-includeBuild("build-logic")
 
 plugins {
     id("org.gradle.toolchains.foojay-resolver-convention") version "0.10.0"

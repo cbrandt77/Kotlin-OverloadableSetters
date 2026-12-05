@@ -8,12 +8,10 @@ fun DependencyHandlerScope.pluginImplementation(plugin: Provider<PluginDependenc
 }
 
 dependencies {
-	implementation(libs.nexus.publish)
 	implementation(libs.build.config)
 
 	pluginImplementation(libs.plugins.kotlin.jvm, libs.versions.kotlin)
 	pluginImplementation(libs.plugins.kotlin.multiplatform, libs.versions.kotlin)
-	pluginImplementation(libs.plugins.mavenPublish.vanniktech, libs.versions.mavenPublish.vanniktech)
 	pluginImplementation(libs.plugins.devkit.settings, libs.versions.devkit)
 	pluginImplementation(libs.plugins.devkit.compiler.plugin, libs.versions.devkit)
 	pluginImplementation(libs.plugins.devkit.compiler.library, libs.versions.devkit)

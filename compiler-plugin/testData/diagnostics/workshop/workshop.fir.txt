@@ -20,7 +20,7 @@ FILE: foo.kt
             public get(): R|kotlin/String|
             public set(value: R|kotlin/String|): R|kotlin/Unit|
 
-        @R|kotlin/Suppress|(names = vararg(String(SETTER_DECL_TARGET_PROPERTY_UNSUPPORTED))) public final fun set-someProperty(value: R|kotlin/Int|): R|kotlin/Unit| {
+        @R|kotlin/Suppress|(names = vararg(String(SETTER_DECL_TARGET_PROPERTY_UNSUPPORTED)) [evaluated = vararg(String(SETTER_DECL_TARGET_PROPERTY_UNSUPPORTED))]) public final fun set-someProperty(value: R|kotlin/Int|): R|kotlin/Unit| {
             this@R|foo/MyClass|.R|foo/MyClass.someProperty| = R|<local>/value|.R|kotlin/Int.toString|()
         }
 

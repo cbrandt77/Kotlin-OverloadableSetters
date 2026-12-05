@@ -11,7 +11,6 @@ import org.jetbrains.kotlin.test.services.TestServices
 
 fun TestConfigurationBuilder.configurePlugin() {
     useConfigurators(::ExtensionRegistrarConfigurator)
-    configureAnnotations()
 }
 
 private class ExtensionRegistrarConfigurator(testServices: TestServices) : EnvironmentConfigurator(testServices) {

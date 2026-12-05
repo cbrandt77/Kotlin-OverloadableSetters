@@ -19,22 +19,39 @@
 
 package io.github.cbrandt77.kt.overloadablesetters.util
 
-import io.github.cbrandt77.kt.overloadablesetters.fir.setterOverloadFinderService
-import dev.zacsweers.metro.compiler.compat.ext.toRegularClassSymbol
 import org.jetbrains.kotlin.fir.FirSession
 import org.jetbrains.kotlin.fir.declarations.FirFunction
 import org.jetbrains.kotlin.fir.declarations.FirResolvePhase
-import org.jetbrains.kotlin.fir.declarations.processAllDeclaredCallables
 import org.jetbrains.kotlin.fir.declarations.utils.isExtension
 import org.jetbrains.kotlin.fir.resolve.getContainingClass
 import org.jetbrains.kotlin.fir.resolve.getSuperTypes
 import org.jetbrains.kotlin.fir.resolve.toClassSymbol
+import org.jetbrains.kotlin.fir.resolve.toRegularClassSymbol
+import org.jetbrains.kotlin.fir.scopes.impl.declaredMemberScope
+import org.jetbrains.kotlin.fir.scopes.processAllCallables
 import org.jetbrains.kotlin.fir.symbols.impl.FirCallableSymbol
 import org.jetbrains.kotlin.fir.symbols.impl.FirClassSymbol
 import org.jetbrains.kotlin.fir.symbols.impl.FirPropertySymbol
 import org.jetbrains.kotlin.fir.symbols.impl.FirRegularClassSymbol
+import org.jetbrains.kotlin.fir.types.coneType
 import org.jetbrains.kotlin.name.Name
 
+/**
+ * Process all callables (including functions, enum entries and properties, excluding constructors) declared directly in a given class.
+ *
+ * This function processed only declared callables, including generated callables, but excluding constructors.
+ * Inherited callables are not processed.
+ *
+ * @param session given use-site session
+ * @param memberRequiredPhase the required phase for processed members, status phase is the default one
+ */
+fun FirClassSymbol<*>.processAllDeclaredCallables(
+	session: FirSession,
+	memberRequiredPhase: FirResolvePhase = FirResolvePhase.STATUS,
+	processor: (FirCallableSymbol<*>) -> Unit
+) {
+	session.declaredMemberScope(this, memberRequiredPhase).processAllCallables(processor)
+}
 
 fun FirClassSymbol<*>.getDeclaredAndInheritedCallables(session: FirSession, memberRequiredPhase: FirResolvePhase = FirResolvePhase.STATUS): Sequence<FirCallableSymbol<*>> {
 	val superTypeSequence = this.getSuperTypes(session)
@@ -51,7 +68,7 @@ fun FirClassSymbol<*>.getDeclaredAndInheritedCallables(session: FirSession, memb
 
 fun FirFunction.getReceiverClass(session: FirSession): FirRegularClassSymbol? {
 	return when {
-		this.isExtension -> this.receiverParameter?.typeRef?.toRegularClassSymbol(session)
+		this.isExtension -> this.receiverParameter?.typeRef?.coneType?.toRegularClassSymbol(session)
 		else -> this.getContainingClass()?.symbol
 	}
 }

@@ -1,8 +1,6 @@
 plugins {
     id("kotlin-jvm-convention")
-    id("com.github.gmazzo.buildconfig")
-    id("java-gradle-plugin")
-    id("com.gradle.plugin-publish")
+    id("devkit.gradle.plugin")
 }
 
 sourceSets {
@@ -27,30 +25,13 @@ buildConfig {
     
     className = "OverloadableSettersBuildConfig"
     
-    buildConfigField("String", "KOTLIN_PLUGIN_ID", "\"${rootProject.group}\"")
-    
     buildConfigField("String", "OPT_USECAMELCASE_CLINAME", "\"camelcase\"")
     buildConfigField("String", "OPT_SETTERPATTERN_CLINAME", "\"setter-pattern\"")
 }
 
-buildConfig {
-    packageName(project.group.toString())
-    
-    useKotlinOutput {
-        internalVisibility = true
-    }
-    
-    val pluginProject = project(":compiler-plugin")
-    buildConfigField("String", "KOTLIN_PLUGIN_GROUP", "\"${pluginProject.group}\"")
-    buildConfigField("String", "KOTLIN_PLUGIN_NAME", "\"${pluginProject.name}\"")
-    buildConfigField("String", "KOTLIN_PLUGIN_VERSION", "\"${pluginProject.version}\"")
-    
-    val annotationsProject = project(":plugin-annotations")
-    buildConfigField(
-        type = "String",
-        name = "ANNOTATIONS_LIBRARY_COORDINATES",
-        expression = "\"${annotationsProject.group}:${annotationsProject.name}:${annotationsProject.version}\""
-    )
+pluginDevKit {
+    compilerPlugin(project(":compiler-plugin"))
+    companionLibrary("plugin-annotations")
 }
 
 gradlePlugin {
@@ -59,7 +40,7 @@ gradlePlugin {
     
     plugins {
         create("OverloadableSettersPlugin") {
-            id = MyPublishingInfo.plugin_id
+            id = "io.github.cbrandt77.kt.overloadablesetters"
             displayName = "OverloadableSettersPlugin"
             description = "Add custom setters for your Kotlin properties with different types, like setting a String field with an Int or a Char."
             implementationClass = "io.github.cbrandt77.kt.overloadablesetters.gradle.OverloadableSettersGradlePlugin"

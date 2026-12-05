@@ -1,5 +1,5 @@
 plugins {
-//    id("root.publication")
+    id("root.publication")
     alias(libs.plugins.kotlin.multiplatform) apply false
     alias(libs.plugins.kotlin.jvm) apply false
     alias(libs.plugins.build.config)
@@ -8,24 +8,26 @@ plugins {
 }
 
 allprojects {
-    group = PROJ_GROUP
-    version = PROJ_VERSION
+    group = "io.github.cbrandt77.kt.overloadablesetters"
+    version = "1.0.0"
 }
 
-tasks.register("publishToMavenLocal") {
-    arrayOf(project(":compiler-plugin"), project(":gradle-plugin"), project(":plugin-annotations")).forEach {
+tasks.named("publishToMavenLocal") {
+    arrayOf(project(":compiler-plugin"), project(":gradle-plugin")).forEach {
         dependsOn(it.tasks["publishToMavenLocal"])
     }
+    dependsOn(gradle.includedBuild("plugin-annotations").task(":publishToMavenLocal"))
     group = "custom"
-    
+
 }
 
 
 tasks.register("publishForRelease") {
     group = "custom"
     dependsOn(project(":gradle-plugin").tasks["publishPlugins"])
-    arrayOf(project(":compiler-plugin"), project(":plugin-annotations")).forEach {
+    arrayOf(project(":compiler-plugin")).forEach {
         dependsOn(it.tasks["publishAndReleaseToMavenCentral"])
     }
-    
+    dependsOn(gradle.includedBuild("plugin-annotations").task(":publishAndReleaseToMavenCentral"))
+
 }

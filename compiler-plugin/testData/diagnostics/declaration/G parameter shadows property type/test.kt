@@ -16,7 +16,7 @@ class MyClass {
 	var someProperty: String = ""
 	
 	fun `set-someProperty`(value: <!SETTER_DECL_PARAMETER_SHADOWS_PROPERTY_TYPE!>String<!>) {
-		<!OVERLOAD_RESOLUTION_AMBIGUITY!>someProperty<!> = value.toString()
+		<!OVERLOAD_RESOLUTION_AMBIGUITY!>someProperty<!> = value
 	}
 	
 	@HasCustomSetters

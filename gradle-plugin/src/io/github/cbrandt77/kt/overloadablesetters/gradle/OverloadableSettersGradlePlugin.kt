@@ -19,16 +19,11 @@
 
 package io.github.cbrandt77.kt.overloadablesetters.gradle
 
-import io.github.cbrandt77.kt.overloadablesetters.OverloadableSettersBuildConfig
-import org.gradle.api.Project
-import org.gradle.api.provider.Provider
-import org.jetbrains.kotlin.gradle.plugin.KotlinCompilation
-import org.jetbrains.kotlin.gradle.plugin.KotlinCompilerPluginSupportPlugin
-import org.jetbrains.kotlin.gradle.plugin.SubpluginArtifact
-import org.jetbrains.kotlin.gradle.plugin.SubpluginOption
+import io.github.cbrandt77.kt.overloadablesetters.PluginInfo
+import org.jetbrains.kotlin.compiler.plugin.devkit.DevKitSupportPlugin
 
 @Suppress("unused") // Used via reflection.
-class OverloadableSettersGradlePlugin : KotlinCompilerPluginSupportPlugin {
+class OverloadableSettersGradlePlugin : DevKitSupportPlugin(PluginInfo.PLUGIN_INFO) {
 //    abstract class Extension {
 //        /**
 //         * Allow setters with the form `setBar` to be detected, not just `set-bar`.
@@ -46,38 +41,4 @@ class OverloadableSettersGradlePlugin : KotlinCompilerPluginSupportPlugin {
 //         */
 //        abstract val setterNamePattern: Property<Regex?>
 //    }
-    
-    override fun apply(target: Project) {
-    
-    }
-    
-    override fun isApplicable(kotlinCompilation: KotlinCompilation<*>): Boolean = true
-    
-    override fun getCompilerPluginId(): String = OverloadableSettersBuildConfig.KOTLIN_PLUGIN_ID
-    
-    override fun getPluginArtifact(): SubpluginArtifact = SubpluginArtifact(
-		    groupId = OverloadableSettersBuildConfig.KOTLIN_PLUGIN_GROUP,
-		    artifactId = OverloadableSettersBuildConfig.KOTLIN_PLUGIN_NAME,
-		    version = OverloadableSettersBuildConfig.KOTLIN_PLUGIN_VERSION,
-    )
-    
-    override fun applyToCompilation(
-        kotlinCompilation: KotlinCompilation<*>
-    ): Provider<List<SubpluginOption>> {
-        val project = kotlinCompilation.target.project
-        
-        kotlinCompilation.dependencies { implementation(OverloadableSettersBuildConfig.ANNOTATIONS_LIBRARY_COORDINATES) }
-        if (kotlinCompilation.implementationConfigurationName == "metadataCompilationImplementation") {
-            project.dependencies.add("commonMainImplementation", OverloadableSettersBuildConfig.ANNOTATIONS_LIBRARY_COORDINATES)
-        }
-        
-//        val ext = project.extensions.getByType(Extension::class.java)
-        
-        return project.provider {
-            listOf()
-//            listOf(
-//                    SubpluginOption("", ext.allowCamelCase.orNull)
-//            )
-        }
-    }
 }

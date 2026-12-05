@@ -21,13 +21,11 @@ package io.github.cbrandt77.kt.overloadablesetters
 
 import org.jetbrains.kotlin.compiler.plugin.AbstractCliOption
 import org.jetbrains.kotlin.compiler.plugin.CliOption
-import org.jetbrains.kotlin.compiler.plugin.CommandLineProcessor
+import org.jetbrains.kotlin.compiler.plugin.devkit.DevKitCLP
 import org.jetbrains.kotlin.config.CompilerConfiguration
 
 @Suppress("unused") // Used via reflection.
-class SimpleCommandLineProcessor : CommandLineProcessor {
-    override val pluginId: String = OverloadableSettersBuildConfig.KOTLIN_PLUGIN_ID
-    
+class SimpleCommandLineProcessor : DevKitCLP {
     companion object {
         private const val OPTION_CAMELCASE = "camelcase"
     }

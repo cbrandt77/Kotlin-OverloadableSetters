@@ -25,12 +25,12 @@ import io.github.cbrandt77.kt.overloadablesetters.util.getPropertyNameFromSetter
 import io.github.cbrandt77.kt.overloadablesetters.util.getReceiverClass
 import io.github.cbrandt77.kt.overloadablesetters.util.isVisibleFrom
 import io.github.cbrandt77.kt.overloadablesetters.fir.shouldRemapPropertySets
+import org.jetbrains.kotlin.compiler.plugin.devkit.FirFunctionCheckerCompat
 import org.jetbrains.kotlin.descriptors.Visibility
 import org.jetbrains.kotlin.diagnostics.DiagnosticReporter
 import org.jetbrains.kotlin.diagnostics.reportOn
 import org.jetbrains.kotlin.fir.analysis.checkers.MppCheckerKind
 import org.jetbrains.kotlin.fir.analysis.checkers.context.CheckerContext
-import org.jetbrains.kotlin.fir.analysis.checkers.declaration.FirFunctionChecker
 import org.jetbrains.kotlin.fir.declarations.FirDeclarationOrigin
 import org.jetbrains.kotlin.fir.declarations.FirFunction
 import org.jetbrains.kotlin.fir.declarations.utils.nameOrSpecialName
@@ -42,7 +42,7 @@ import org.jetbrains.kotlin.fir.types.coneTypeOrNull
 import org.jetbrains.kotlin.fir.types.isUnit
 import org.jetbrains.kotlin.name.Name
 
-object FirChecker_SetterFunctionLinter : FirFunctionChecker(MppCheckerKind.Common) {
+object FirChecker_SetterFunctionLinter : FirFunctionCheckerCompat(MppCheckerKind.Common) {
 	context(ctx: CheckerContext, reporter: DiagnosticReporter)
 	override fun check(declaration: FirFunction) {
 		if (declaration.origin != FirDeclarationOrigin.Source)

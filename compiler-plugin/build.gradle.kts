@@ -29,11 +29,11 @@ kotlin.sourceSets {
         kotlin.setSrcDirs(listOf("generateTestsJs"))
     }
 
-    k2220GenerateTests {
+    k220GenerateTests {
         kotlin.setSrcDirs(listOf("generateTestsCliNonJs"))
     }
 
-    k2220_dev_5812GenerateTests {
+    k220_ij251_78GenerateTests {
         kotlin.setSrcDirs(listOf("generateTestsIde"))
     }
 }
@@ -47,6 +47,8 @@ pluginDevKit {
         val assignmentMismatchOnEquals = KotlinToolingVersion("2.3.20-dev-231")
         post(assignmentMismatchOnEquals, "assignmentMismatchOnEquals")
         pre(assignmentMismatchOnEquals, "assignmentMismatchOnRhs")
+
+        split("2.2.20-dev-1622", "RegisterDiagnosticContainer")
     }
 
     componentRegistrar = "io.github.cbrandt77.kt.overloadablesetters.CompilerPluginRegistrar_OverloadableSetters"

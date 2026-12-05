@@ -1,3 +1,4 @@
+// LANGUAGE: +MultiDollarInterpolation
 // TARGET_BACKEND: JVM
 import kotlin.jvm.JvmName
 

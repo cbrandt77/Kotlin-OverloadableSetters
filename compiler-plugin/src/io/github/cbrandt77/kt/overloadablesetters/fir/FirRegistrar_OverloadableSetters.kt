@@ -22,15 +22,15 @@ package io.github.cbrandt77.kt.overloadablesetters.fir
 import io.github.cbrandt77.kt.overloadablesetters.fir.extensions.transformers.FirSetterAssignmentAlterer
 import io.github.cbrandt77.kt.overloadablesetters.fir.diagnostics.FirOverloadableSetters_ErrorTypes
 import io.github.cbrandt77.kt.overloadablesetters.fir.extensions.generators.FirSetterDefaultSetterGenerator
-import org.jetbrains.kotlin.fir.extensions.FirExtensionRegistrar
+import io.github.cbrandt77.kt.overloadablesetters.util.FirExtensionRegistrarCompat
 
-class FirRegistrar_OverloadableSetters(private val annotations: Collection<String> = listOf("io.github.cbrandt77.kt.overloadablesetters.HasCustomSetters")) : FirExtensionRegistrar() {
+class FirRegistrar_OverloadableSetters(private val annotations: Collection<String> = listOf("io.github.cbrandt77.kt.overloadablesetters.HasCustomSetters")) : FirExtensionRegistrarCompat() {
 	override fun ExtensionRegistrarContext.configurePlugin() {
 		+FirSetterOverloadFinderService.getFactory(annotations)
 		+::FirSetterAssignmentAlterer
 		+::FirSetterDefaultSetterGenerator
 		+::FirOverloadableSettersCheckersExtension
 		
-		registerDiagnosticContainers(FirOverloadableSetters_ErrorTypes)
+		registerDiagnosticContainersCompat(FirOverloadableSetters_ErrorTypes)
 	}
 }
